@@ -87,7 +87,7 @@ export function Assessments() {
   const exportGrades = () => {
     const headers = mode === 'formatif' ? subject.objectives.map((_, index) => `TP ${index + 1}`) : summativeFields.map((field) => `${field.label} ${field.kind}`);
     downloadCsv(`nilai-${mode}-${subject.id}.csv`, [
-      ['No', 'NIS', 'NISN', 'Nama Siswa', ...headers, 'Rata-rata'],
+      ['No', 'NIS', 'NISN', 'Nama Murid', ...headers, 'Rata-rata'],
       ...students.map((student, index) => {
         const score = draft[student.id];
         const values = activeFields.map((key) => mode === 'formatif' ? score?.formative[key] : score?.summative[key]);
@@ -111,9 +111,9 @@ export function Assessments() {
 
       <section className="assessment-summary">
         <div><span>Rata-rata {mode}</span><strong>{formatScore(metrics.average)}</strong><small>dari skala 100</small></div>
-        <div><span>Nilai tertinggi</span><strong>{formatScore(metrics.highest)}</strong><small>Rata-Rata Per Siswa</small></div>
-        <div><span>Kelengkapan asesmen</span><strong>{metrics.completion}%</strong><small>{activeFields.length} komponen per siswa</small></div>
-        <div className="assessment-formula"><Info size={19} /><p><strong>Aturan nilai akhir</strong><span>(Rata-rata formatif + rata-rata sumatif) ÷ 2</span></p></div>
+        <div><span>Nilai tertinggi</span><strong>{formatScore(metrics.highest)}</strong><small>Rata-Rata Per Murid</small></div>
+        <div><span>Kelengkapan asesmen</span><strong>{metrics.completion}%</strong><small>{activeFields.length} Komponen Per Murid</small></div>
+        <div className="assessment-formula"><Info size={19} /><p><strong>Aturan Nilai Akhir</strong><span>(Rata-Rata Formatif + Rata-Rata Sumatif) ÷ 2</span></p></div>
       </section>
 
       <section className="card table-card assessment-card">
@@ -131,9 +131,9 @@ export function Assessments() {
         <div className="table-scroll">
           <table className="data-table assessment-table">
             {mode === 'formatif' ? (
-              <thead><tr><th>No</th><th>Nama siswa</th>{subject.objectives.map((objective, index) => <th key={objective.id} title={objective.description}><span>TP {index + 1}</span><small>{objective.description}</small></th>)}<th>Rata-rata</th><th>Nilai akhir</th></tr></thead>
+              <thead><tr><th>No</th><th>Nama Murid</th>{subject.objectives.map((objective, index) => <th key={objective.id} title={objective.description}><span>TP {index + 1}</span><small>{objective.description}</small></th>)}<th>Rata-rata</th><th>Nilai akhir</th></tr></thead>
             ) : (
-              <thead><tr><th rowSpan={2}>No</th><th rowSpan={2}>Nama siswa</th>{subject.scopes.map((scope, index) => <th colSpan={2} key={scope} title={scope}>LM {index + 1}</th>)}<th colSpan={2}>SAS</th><th rowSpan={2}>Rata-rata</th><th rowSpan={2}>Nilai akhir</th></tr><tr>{summativeFields.map((field) => <th key={field.key} title={field.group}>{field.kind}</th>)}</tr></thead>
+              <thead><tr><th rowSpan={2}>No</th><th rowSpan={2}>Nama Murid</th>{subject.scopes.map((scope, index) => <th colSpan={2} key={scope} title={scope}>LM {index + 1}</th>)}<th colSpan={2}>SAS</th><th rowSpan={2}>Rata-rata</th><th rowSpan={2}>Nilai akhir</th></tr><tr>{summativeFields.map((field) => <th key={field.key} title={field.group}>{field.kind}</th>)}</tr></thead>
             )}
             <tbody>{students.map((student, index) => {
               const score = draft[student.id];
@@ -152,7 +152,7 @@ export function Assessments() {
       </section>
 
       {selectedStudent && <section className="card narrative-card">
-        <header className="card__header"><div><h2><Sparkles size={19} /> Deskripsi Capaian Otomatis</h2><p>Diambil dari TP dengan nilai tertinggi dan terendah pada asesmen formatif.</p></div><select value={selectedStudent.id} onChange={(event) => setSelectedStudentId(event.target.value)} aria-label="Pilih siswa untuk pratinjau deskripsi">{students.map((student) => <option key={student.id} value={student.id}>{student.name}</option>)}</select></header>
+        <header className="card__header"><div><h2><Sparkles size={19} /> Deskripsi Capaian Otomatis</h2><p>Diambil dari TP dengan nilai tertinggi dan terendah pada asesmen formatif.</p></div><select value={selectedStudent.id} onChange={(event) => setSelectedStudentId(event.target.value)} aria-label="Pilih murid untuk pratinjau deskripsi">{students.map((student) => <option key={student.id} value={student.id}>{student.name}</option>)}</select></header>
         {narrative ? <div className="narrative-grid"><div className="narrative-box narrative-box--strength"><span><TrendingUp size={18} /> Capaian Tertinggi</span><p>{narrative.strength}.</p></div><div className="narrative-box narrative-box--improvement"><span><TrendingDown size={18} /> Perlu Bimbingan</span><p>{narrative.improvement}.</p></div></div> : <p className="narrative-empty">Isi asesmen formatif untuk membuat deskripsi capaian.</p>}
       </section>}
     </div>

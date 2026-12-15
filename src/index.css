@@ -328,6 +328,8 @@ svg { flex-shrink: 0; }
 .student-form fieldset:last-child { margin-bottom: 0; }
 .student-form legend { width: 100%; margin-bottom: 15px; padding: 0 0 9px; border-bottom: 1px solid #edf1ef; color: #2e423a; font-size: 11px; font-weight: 700; }
 .student-form fieldset .form-grid + .form-field { margin-top: 15px; }
+.student-modal-actions { display: flex; justify-content: flex-end; gap: 12px; width: 100%; }
+.student-modal-actions .button { min-width: 156px; min-height: 44px; padding: 11px 20px; }
 .student-profile__hero { display: flex; align-items: center; gap: 15px; padding: 16px; border-radius: 12px; background: linear-gradient(110deg, #f0f8f4, #f8fbfa); }
 .student-profile__hero h3 { color: #233a31; font-size: 17px; }
 .student-profile__hero p { margin-top: 5px; color: #6c7f77; font-size: 10px; }
@@ -684,7 +686,7 @@ svg { flex-shrink: 0; }
 .notification-panel > div span { font-size: 12px; }
 .notification-panel p strong { font-size: 13px; }
 .notification-panel p small { font-size: 12px; }
-.button { font-size: 13px; }
+.button { font-size: 14px; }
 .text-button { font-size: 12px; }
 .card__header h2 { font-size: 16px; }
 .card__header p { color: var(--muted); font-size: 13px; line-height: 1.65; }
@@ -695,8 +697,8 @@ svg { flex-shrink: 0; }
 .status-pill { font-size: 11px; }
 .student-meta strong { font-size: 13px; }
 .student-meta span { font-size: 11px; }
-.modal__header h2 { font-size: 20px; }
-.modal__header p { color: var(--muted); font-size: 13px; line-height: 1.65; }
+.modal__header h2 { font-size: 22px; }
+.modal__header p { color: var(--muted); font-size: 14px; line-height: 1.65; }
 .global-search input { font-size: 14px; }
 .search-results__label { font-size: 11px; }
 .search-results strong { font-size: 13px; }
@@ -735,25 +737,27 @@ svg { flex-shrink: 0; }
 .table-footer { color: #64756e; font-size: 12px; line-height: 1.6; }
 .table-code { font-size: 12px; }
 .table-subtext { color: #64756e; font-size: 12px; }
-.form-field > span { font-size: 12px; }
-.form-field input, .form-field select, .form-field textarea { font-size: 13px; }
-.form-field > small { color: #64756e; font-size: 12px; }
-.form-error { font-size: 13px; }
+.form-field > span { color: #40534b; font-size: 14px; line-height: 1.5; }
+.form-field input, .form-field select, .form-field textarea { font-size: 14px; line-height: 1.5; }
+.student-form .form-field input, .student-form .form-field select { height: 44px; }
+.student-form .form-field textarea { min-height: 88px; }
+.form-field > small { color: #52675e; font-size: 13px; }
+.form-error { font-size: 14px; }
 .mini-stats-grid p { color: #5f7069; font-size: 12px; }
 .mini-stats-grid strong { font-size: 20px; }
 .student-cell strong { font-size: 13px; }
 .student-cell span { color: #64756e; font-size: 12px; }
 .gender-badge { font-size: 11px; }
 .attendance-badges span { font-size: 10px; }
-.student-form legend { font-size: 13px; }
-.student-profile__hero p { font-size: 12px; }
-.student-profile__hero div > span { font-size: 11px; }
-.profile-section h4 { font-size: 13px; }
-.profile-section dt { color: #64756e; font-size: 11px; }
-.profile-section dd { font-size: 13px; }
-.profile-section dd small { color: #64756e; font-size: 12px; }
-.profile-attendance span { color: #64756e; font-size: 11px; }
-.profile-attendance strong { font-size: 14px; }
+.student-form legend { font-size: 15px; }
+.student-profile__hero p { font-size: 13px; }
+.student-profile__hero div > span { font-size: 12px; }
+.profile-section h4 { font-size: 15px; }
+.profile-section dt { color: #52675e; font-size: 13px; line-height: 1.5; }
+.profile-section dd { font-size: 14px; }
+.profile-section dd small { color: #52675e; font-size: 13px; }
+.profile-attendance span { color: #52675e; font-size: 13px; }
+.profile-attendance strong { font-size: 16px; }
 
 .subject-selector label { color: #64756e; font-size: 11px; }
 .subject-selector select { font-size: 16px; }
@@ -955,6 +959,9 @@ svg { flex-shrink: 0; }
   .modal__header { padding: 18px; }
   .modal__body { padding: 18px; }
   .modal__footer { padding: 13px 18px; }
+  .student-modal-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .student-modal-actions .button { width: 100%; min-width: 0; }
+  .student-modal-actions .button--primary { grid-row: 1; }
   .profile-section dl { grid-template-columns: 1fr; }
   .profile-attendance { gap: 6px; }
   .subject-workspace { align-items: flex-start; flex-direction: column; }

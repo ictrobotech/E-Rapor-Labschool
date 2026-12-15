@@ -51,7 +51,7 @@ export function Dashboard() {
   const topStudents = metrics.ranking.slice(0, 5).map((row) => ({ ...row, student: students.find((student) => student.id === row.studentId)! }));
 
   const statCards = [
-    { label: 'Peserta Didik', value: students.length, suffix: 'Siswa', note: `Kelas ${settings.className} • Fase ${settings.phase}`, icon: UsersRound, tone: 'teal' },
+    { label: 'Peserta Didik', value: students.length, suffix: 'Murid', note: `Kelas ${settings.className} • Fase ${settings.phase}`, icon: UsersRound, tone: 'teal' },
     { label: 'Rata-Rata Kelas', value: formatScore(metrics.classAverage), suffix: '', note: 'Gabungan Seluruh Mapel', icon: GraduationCap, tone: 'blue' },
     { label: 'Kelengkapan Nilai', value: metrics.completion, suffix: '%', note: 'Formatif Dan Sumatif', icon: ClipboardCheck, tone: 'amber' },
     { label: 'Kokurikuler', value: metrics.coCompletion, suffix: '%', note: `${coActivities.length} Kegiatan Terdata`, icon: Shapes, tone: 'purple' },
@@ -131,7 +131,7 @@ export function Dashboard() {
 
       <section className="dashboard-bottom-grid">
         <article className="card top-students-card">
-          <header className="card__header"><div><h2>Capaian Siswa Terbaik</h2><p>Berdasarkan jumlah nilai akhir seluruh mapel</p></div><button className="text-button" onClick={() => navigate('/rapor?tab=rekap')}>Lihat Semua <ArrowUpRight size={16} /></button></header>
+          <header className="card__header"><div><h2>Capaian Murid Terbaik</h2><p>Berdasarkan jumlah nilai akhir seluruh mapel</p></div><button className="text-button" onClick={() => navigate('/rapor?tab=rekap')}>Lihat Semua <ArrowUpRight size={16} /></button></header>
           <div className="top-students-list">
             {topStudents.map((row) => (
               <button key={row.studentId} onClick={() => navigate(`/rapor?siswa=${row.studentId}`)}>
@@ -146,9 +146,9 @@ export function Dashboard() {
         </article>
 
         <article className="card quick-card">
-          <header className="card__header"><div><h2>Aksi cepat</h2></div></header>
+          <header className="card__header"><div><h2>Aksi Cepat</h2></div></header>
           <div className="quick-actions">
-            <button onClick={() => navigate('/siswa?baru=true')}><span className="quick-actions__icon quick-actions__icon--teal"><UsersRound size={20} /></span><div><strong>Tambah Siswa</strong><small>Lengkapi data peserta didik</small></div><ArrowUpRight size={17} /></button>
+            <button onClick={() => navigate('/siswa?baru=true')}><span className="quick-actions__icon quick-actions__icon--teal"><UsersRound size={20} /></span><div><strong>Tambah Murid</strong><small>Lengkapi data peserta didik</small></div><ArrowUpRight size={17} /></button>
             <button onClick={() => navigate('/tujuan-pembelajaran')}><span className="quick-actions__icon quick-actions__icon--blue"><BookOpenCheck size={20} /></span><div><strong>Tujuan Pembelajaran</strong><small>Kelola tujuan pembelajaran dan lingkup materi</small></div><ArrowUpRight size={17} /></button>
             <button onClick={() => navigate('/rapor')}><span className="quick-actions__icon quick-actions__icon--amber"><FileText size={20} /></span><div><strong>Cetak Rapor</strong><small>Tinjau dan cetak hasil belajar</small></div><ArrowUpRight size={17} /></button>
           </div>

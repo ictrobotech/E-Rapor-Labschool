@@ -23,7 +23,7 @@ export function Extracurricular() {
 
   const exportExtra = () => {
     downloadCsv('penilaian-ekstrakurikuler.csv', [
-      ['No', 'NIS', 'NISN', 'Nama Siswa', ...extraActivities.flatMap((activity) => [`${activity.name} - Predikat`, `${activity.name} - Keterangan`])],
+      ['No', 'NIS', 'NISN', 'Nama Murid', ...extraActivities.flatMap((activity) => [`${activity.name} - Predikat`, `${activity.name} - Keterangan`])],
       ...students.map((student, index) => [index + 1, student.nis, student.nisn, student.name, ...extraActivities.flatMap((activity) => [extraGrades[student.id]?.[activity.id] ?? '', extraNotes[student.id]?.[activity.id] ?? ''])]),
     ]);
     showToast('Penilaian ekstrakurikuler berhasil diekspor.');
@@ -38,7 +38,7 @@ export function Extracurricular() {
       <div className="extra-layout">
         <aside className="card extra-students">
           <div className="extra-students__header"><div><h2>Pilih Murid</h2><span>{students.length} Peserta Didik</span></div></div>
-          <div className="table-search"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari siswa..." /></div>
+          <div className="table-search"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari murid..." /></div>
           <div className="extra-student-list">{filteredStudents.map((student) => {
             const count = extraActivities.filter((activity) => extraGrades[student.id]?.[activity.id]).length;
             return <button key={student.id} className={selectedStudent?.id === student.id ? 'active' : ''} onClick={() => setSelectedStudentId(student.id)}><Avatar name={student.name} size="small" /><div><strong>{student.name}</strong><span>{count} Kegiatan Dinilai</span></div>{count > 0 ? <CheckCircle2 size={16} /> : <ChevronRight size={16} />}</button>;
@@ -51,7 +51,7 @@ export function Extracurricular() {
           <div className="extra-activity-grid">{extraActivities.map((activity, index) => {
             const level = extraGrades[selectedStudent.id]?.[activity.id] ?? '';
             const note = extraNotes[selectedStudent.id]?.[activity.id] ?? '';
-            return <article key={activity.id} className={level ? 'assessed' : ''}><div className="extra-activity__top"><span className="extra-activity__number">{String(index + 1).padStart(2, '0')}</span><div><h3>{activity.name}</h3><p>Ekstrakurikuler</p></div><Trophy size={18} /></div><label className="form-field"><span>Predikat</span><select value={level} onChange={(event) => updateLevel(activity.id, activity.name, event.target.value)}><option value="">Belum dinilai</option>{extraLevels.map((item) => <option key={item}>{item}</option>)}</select></label>{level && <label className="form-field"><span>Keterangan / deskripsi</span><textarea rows={4} value={note} onChange={(event) => setExtraNotes((current) => ({ ...current, [selectedStudent.id]: { ...current[selectedStudent.id], [activity.id]: event.target.value } }))} /><small>Narasi otomatis dapat disesuaikan.</small></label>}</article>;
+            return <article key={activity.id} className={level ? 'assessed' : ''}><div className="extra-activity__top"><span className="extra-activity__number">{String(index + 1).padStart(2, '0')}</span><div><h3>{activity.name}</h3><p>Ekstrakurikuler</p></div><Trophy size={18} /></div><label className="form-field"><span>Predikat</span><select value={level} onChange={(event) => updateLevel(activity.id, activity.name, event.target.value)}><option value="">Belum Dinilai</option>{extraLevels.map((item) => <option key={item}>{item}</option>)}</select></label>{level && <label className="form-field"><span>Keterangan / deskripsi</span><textarea rows={4} value={note} onChange={(event) => setExtraNotes((current) => ({ ...current, [selectedStudent.id]: { ...current[selectedStudent.id], [activity.id]: event.target.value } }))} /><small>Narasi otomatis dapat disesuaikan.</small></label>}</article>;
           })}</div>
         </section>}
       </div>
