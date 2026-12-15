@@ -312,7 +312,7 @@ svg { flex-shrink: 0; }
 .mini-stat-icon--blue { color: #386da9; background: #eaf2fb; }
 .mini-stat-icon--purple { color: #7957a5; background: #f0eafa; }
 .mini-stat-icon--amber { color: #a66e16; background: #fff3dd; }
-.mini-stats-grid p { flex: 1; color: #7b8984; font-size: 9px; text-align: center; }
+.mini-stats-grid p { flex: 0 1 auto; min-width: 0; color: #7b8984; font-size: 9px; text-align: center; }
 .mini-stats-grid strong { display: block; margin-top: 3px; color: #2c4038; font-size: 17px; }
 .students-table { min-width: 1120px; }
 .students-table th, .students-table td { text-align: center; }
