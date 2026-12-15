@@ -1,0 +1,160 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowDownToLine,
+  BookOpenCheck,
+  Check,
+  ChevronRight,
+  ClipboardPenLine,
+  Info,
+  Save,
+  Sparkles,
+  TrendingDown,
+  TrendingUp,
+} from 'lucide-react';
+import { useApp } from '../context/AppContext';
+import { Avatar, PageHeader } from '../components/UI';
+import { average, formatScore, getFinalGrade, getFormativeAverage, getSubjectNarrative, getSummativeAverage } from '../lib/calculations';
+import { getSummativeFields } from '../lib/assessments';
+import { downloadCsv } from '../lib/download';
+import type { Score, SubjectScore } from '../types';
+
+type AssessmentMode = 'formatif' | 'sumatif';
+
+function ScoreInput({ value, onChange, label }: { value: Score; onChange: (value: Score) => void; label: string }) {
+  return <input className={`score-input ${value === null ? 'score-input--empty' : ''}`} type="number" min="0" max="100" step="1" inputMode="numeric" aria-label={label} value={value ?? ''} onChange={(event) => {
+    if (event.target.value === '') return onChange(null);
+    const number = Number(event.target.value);
+    if (Number.isFinite(number)) onChange(Math.min(100, Math.max(0, number)));
+  }} />;
+}
+
+export function Assessments() {
+  const { students, subjects, grades, setGrades, settings, showToast } = useApp();
+  const [subjectId, setSubjectId] = useState(subjects.find((subject) => subject.id === 'matematika')?.id ?? subjects[0]?.id ?? '');
+  const subject = subjects.find((item) => item.id === subjectId) ?? subjects[0];
+  const [mode, setMode] = useState<AssessmentMode>('formatif');
+  const [draft, setDraft] = useState<Record<string, SubjectScore>>(() => Object.fromEntries(students.map((student) => [student.id, grades[student.id]?.[subjectId] ?? { formative: {}, summative: {} }])));
+  const [dirty, setDirty] = useState(false);
+  const [selectedStudentId, setSelectedStudentId] = useState(students[0]?.id ?? '');
+
+  useEffect(() => {
+    setDraft(Object.fromEntries(students.map((student) => [student.id, grades[student.id]?.[subjectId] ?? { formative: {}, summative: {} }])));
+    setDirty(false);
+  }, [subjectId]);
+
+  const summativeFields = useMemo(() => subject ? getSummativeFields(subject) : [], [subject]);
+  const activeFields = mode === 'formatif' ? subject?.objectives.map((objective) => objective.id) ?? [] : summativeFields.map((field) => field.key);
+
+  const metrics = useMemo(() => {
+    const values = students.map((student) => mode === 'formatif' ? getFormativeAverage(draft[student.id]) : getSummativeAverage(draft[student.id]));
+    const validValues = values.filter((value): value is number => value !== null);
+    const filled = students.reduce((sum, student) => sum + activeFields.filter((key) => {
+      const score = draft[student.id];
+      return typeof (mode === 'formatif' ? score?.formative[key] : score?.summative[key]) === 'number';
+    }).length, 0);
+    const expected = students.length * activeFields.length;
+    return {
+      average: average(values),
+      highest: validValues.length ? Math.max(...validValues) : null,
+      completion: expected ? Math.round((filled / expected) * 100) : 0,
+    };
+  }, [students, draft, mode, activeFields]);
+
+  if (!subject) return null;
+  const selectedStudent = students.find((student) => student.id === selectedStudentId) ?? students[0];
+  const narrative = selectedStudent ? getSubjectNarrative(subject, draft[selectedStudent.id]) : null;
+
+  const changeSubject = (nextId: string) => {
+    if (dirty && !window.confirm('Perubahan nilai belum disimpan. Tetap pindah mata pelajaran?')) return;
+    setSubjectId(nextId);
+  };
+
+  const updateScore = (studentId: string, key: string, value: Score) => {
+    setDraft((current) => {
+      const existing = current[studentId] ?? { formative: {}, summative: {} };
+      const scoreType = mode === 'formatif' ? 'formative' : 'summative';
+      return { ...current, [studentId]: { ...existing, [scoreType]: { ...existing[scoreType], [key]: value } } };
+    });
+    setDirty(true);
+  };
+
+  const saveGrades = () => {
+    setGrades((current) => ({ ...current, ...Object.fromEntries(Object.entries(draft).map(([studentId, score]) => [studentId, { ...current[studentId], [subject.id]: score }])) }));
+    setDirty(false);
+    showToast(`Nilai ${subject.name} berhasil disimpan.`);
+  };
+
+  const exportGrades = () => {
+    const headers = mode === 'formatif' ? subject.objectives.map((_, index) => `TP ${index + 1}`) : summativeFields.map((field) => `${field.label} ${field.kind}`);
+    downloadCsv(`nilai-${mode}-${subject.id}.csv`, [
+      ['No', 'NIS', 'NISN', 'Nama Siswa', ...headers, 'Rata-rata'],
+      ...students.map((student, index) => {
+        const score = draft[student.id];
+        const values = activeFields.map((key) => mode === 'formatif' ? score?.formative[key] : score?.summative[key]);
+        return [index + 1, student.nis, student.nisn, student.name, ...values, mode === 'formatif' ? getFormativeAverage(score) : getSummativeAverage(score)];
+      }),
+    ]);
+    showToast('Daftar nilai berhasil diekspor.');
+  };
+
+  return (
+    <div>
+      <PageHeader eyebrow="Asesmen intrakurikuler" title="Input Nilai" description="Masukkan asesmen per tujuan pembelajaran dengan perhitungan nilai akhir otomatis." actions={<><button className="button button--secondary" onClick={exportGrades}><ArrowDownToLine size={17} /> Ekspor</button><button className="button button--primary" onClick={saveGrades} disabled={!dirty}><Save size={17} /> {dirty ? 'Simpan Nilai' : 'Tersimpan'}</button></>} />
+
+      <section className="subject-workspace card">
+        <div className="subject-selector">
+          <span className="subject-selector__icon" style={{ backgroundColor: `${subject.color}18`, color: subject.color }}><BookOpenCheck size={23} /></span>
+          <div><label htmlFor="subject-select">Mata pelajaran</label><select id="subject-select" value={subject.id} onChange={(event) => changeSubject(event.target.value)}>{subjects.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select><span>Guru: {subject.teacher}</span></div>
+        </div>
+        <div className="subject-workspace__meta"><span>Kelas<strong>{settings.className}</strong></span><span>Fase<strong>{settings.phase}</strong></span><span>Semester<strong>{settings.semester}</strong></span><span>Tahun<strong>{settings.academicYear}</strong></span></div>
+      </section>
+
+      <section className="assessment-summary">
+        <div><span>Rata-rata {mode}</span><strong>{formatScore(metrics.average)}</strong><small>dari skala 100</small></div>
+        <div><span>Nilai tertinggi</span><strong>{formatScore(metrics.highest)}</strong><small>rata-rata per siswa</small></div>
+        <div><span>Kelengkapan asesmen</span><strong>{metrics.completion}%</strong><small>{activeFields.length} komponen per siswa</small></div>
+        <div className="assessment-formula"><Info size={19} /><p><strong>Aturan nilai akhir</strong><span>(Rata-rata formatif + rata-rata sumatif) ÷ 2</span></p></div>
+      </section>
+
+      <section className="card table-card assessment-card">
+        <div className="assessment-tabs-row">
+          <div className="segmented-tabs">
+            <button className={mode === 'formatif' ? 'active' : ''} onClick={() => setMode('formatif')}><ClipboardPenLine size={17} /> Asesmen Formatif<span>{subject.objectives.length} TP</span></button>
+            <button className={mode === 'sumatif' ? 'active' : ''} onClick={() => setMode('sumatif')}><Check size={17} /> Asesmen Sumatif<span>{summativeFields.length} nilai</span></button>
+          </div>
+          <span className="autosave-note"><i className={dirty ? 'unsaved' : ''} />{dirty ? 'Ada perubahan belum disimpan' : 'Seluruh perubahan telah disimpan'}</span>
+        </div>
+        <div className="assessment-context">
+          <p>{mode === 'formatif' ? 'Nilai per tujuan pembelajaran. Arahkan kursor ke judul TP untuk melihat deskripsi.' : 'Setiap lingkup materi memiliki asesmen tes dan non tes, termasuk Sumatif Akhir Semester (SAS).'}</p>
+          <span>Skala nilai <strong>0–100</strong></span>
+        </div>
+        <div className="table-scroll">
+          <table className="data-table assessment-table">
+            {mode === 'formatif' ? (
+              <thead><tr><th>No</th><th>Nama siswa</th>{subject.objectives.map((objective, index) => <th key={objective.id} title={objective.description}><span>TP {index + 1}</span><small>{objective.description}</small></th>)}<th>Rata-rata</th><th>Nilai akhir</th></tr></thead>
+            ) : (
+              <thead><tr><th rowSpan={2}>No</th><th rowSpan={2}>Nama siswa</th>{subject.scopes.map((scope, index) => <th colSpan={2} key={scope} title={scope}>LM {index + 1}</th>)}<th colSpan={2}>SAS</th><th rowSpan={2}>Rata-rata</th><th rowSpan={2}>Nilai akhir</th></tr><tr>{summativeFields.map((field) => <th key={field.key} title={field.group}>{field.kind}</th>)}</tr></thead>
+            )}
+            <tbody>{students.map((student, index) => {
+              const score = draft[student.id];
+              const currentAverage = mode === 'formatif' ? getFormativeAverage(score) : getSummativeAverage(score);
+              return <tr key={student.id} className={selectedStudent?.id === student.id ? 'row-selected' : ''}>
+                <td className="muted">{index + 1}</td>
+                <td><button className="assessment-student" onClick={() => setSelectedStudentId(student.id)}><Avatar name={student.name} size="small" /><div><strong>{student.name}</strong><span>{student.nisn}</span></div><ChevronRight size={14} /></button></td>
+                {activeFields.map((key) => <td key={key}><ScoreInput value={mode === 'formatif' ? score?.formative[key] ?? null : score?.summative[key] ?? null} onChange={(value) => updateScore(student.id, key, value)} label={`${student.name} — ${key}`} /></td>)}
+                <td><span className="average-badge">{formatScore(currentAverage)}</span></td>
+                <td><strong className="final-score">{formatScore(getFinalGrade(score))}</strong></td>
+              </tr>;
+            })}</tbody>
+          </table>
+        </div>
+        <footer className="table-footer"><span>Kosongkan sel jika asesmen belum dilakukan. Sel kosong tidak dihitung.</span><strong>{students.length} peserta didik</strong></footer>
+      </section>
+
+      {selectedStudent && <section className="card narrative-card">
+        <header className="card__header"><div><h2><Sparkles size={19} /> Deskripsi capaian otomatis</h2><p>Diambil dari TP dengan nilai tertinggi dan terendah pada asesmen formatif.</p></div><select value={selectedStudent.id} onChange={(event) => setSelectedStudentId(event.target.value)} aria-label="Pilih siswa untuk pratinjau deskripsi">{students.map((student) => <option key={student.id} value={student.id}>{student.name}</option>)}</select></header>
+        {narrative ? <div className="narrative-grid"><div className="narrative-box narrative-box--strength"><span><TrendingUp size={18} /> Capaian tertinggi</span><p>{narrative.strength}.</p></div><div className="narrative-box narrative-box--improvement"><span><TrendingDown size={18} /> Perlu bimbingan</span><p>{narrative.improvement}.</p></div></div> : <p className="narrative-empty">Isi asesmen formatif untuk membuat deskripsi capaian.</p>}
+      </section>}
+    </div>
+  );
+}
