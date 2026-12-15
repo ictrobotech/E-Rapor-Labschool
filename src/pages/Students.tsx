@@ -152,7 +152,7 @@ export function Students() {
               <tbody>{filteredStudents.map((student, index) => (
                 <tr key={student.id}>
                   <td className="muted">{index + 1}</td>
-                  <td><button className="student-cell" onClick={() => setDetail(student)}><Avatar name={student.name} /><div><strong>{student.name}</strong><span>{student.religion} • {student.previousSchool}</span></div></button></td>
+                  <td><button className="student-cell" onClick={() => setDetail(student)}><div><strong>{student.name}</strong><span>{student.religion} • {student.previousSchool}</span></div></button></td>
                   <td><strong className="table-code">{student.nis}</strong><span className="table-subtext">{student.nisn}</span></td>
                   <td><span className={`gender-badge gender-badge--${student.gender.toLowerCase()}`}>{student.gender}</span></td>
                   <td><span>{student.birthPlace}</span><span className="table-subtext">{formatDate(student.birthDate)}</span></td>
