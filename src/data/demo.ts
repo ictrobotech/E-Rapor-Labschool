@@ -238,6 +238,7 @@ export const defaultSettings: SchoolSettings = {
   city: 'Palu',
   province: 'Sulawesi Tengah',
   postalCode: '94117',
+  website: '',
   email: 'smplabschooluntadpalu@gmail.com',
   headmaster: 'Amir, S.Ag. M.Pd.I',
   headmasterNip: '19680317 200501 1 003',
@@ -249,6 +250,10 @@ export const defaultSettings: SchoolSettings = {
   academicYear: '2026/2027',
   reportPlaceDate: 'Palu, 18 Desember 2026',
 };
+
+export function migrateSettings(savedSettings: SchoolSettings): SchoolSettings {
+  return { ...defaultSettings, ...savedSettings };
+}
 
 export function createDemoGrades(students = createDemoStudents(), subjects = demoSubjects): GradeBook {
   const grades: GradeBook = {};

@@ -37,7 +37,7 @@ export function ReportCover({ student, settings }: { student: Student; settings:
           <CoverRow label="Kecamatan" value={settings.district} />
           <CoverRow label="Kabupaten / Kota" value={settings.city} />
           <CoverRow label="Provinsi" value={settings.province} />
-          <CoverRow label="Website" value="—" />
+          <CoverRow label="Website" value={settings.website} />
           <CoverRow label="E-mail" value={settings.email} />
         </div>
       </article>

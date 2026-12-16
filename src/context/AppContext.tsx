@@ -12,6 +12,7 @@ import {
   demoSubjects,
   extraActivities,
   migrateGrades,
+  migrateSettings,
   migrateSubjects,
 } from '../data/demo';
 import type {
@@ -76,7 +77,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [students, setStudents] = usePersistentState<Student[]>('students', createDemoStudents());
   const [subjects, setSubjects] = usePersistentState<Subject[]>('subjects', demoSubjects, migrateSubjects);
   const [grades, setGrades] = usePersistentState<GradeBook>('grades', createDemoGrades(), migrateGrades);
-  const [settings, setSettings] = usePersistentState<SchoolSettings>('settings', defaultSettings);
+  const [settings, setSettings] = usePersistentState<SchoolSettings>('settings', defaultSettings, migrateSettings);
   const [coGrades, setCoGrades] = usePersistentState<CoGradeBook>('co-grades', createDemoCoGrades());
   const [extraGrades, setExtraGrades] = usePersistentState<ExtraGradeBook>('extra-grades', createDemoExtraGrades());
   const [extraNotes, setExtraNotes] = usePersistentState<ExtraNotes>('extra-notes', createDemoExtraNotes());

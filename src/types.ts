@@ -55,6 +55,7 @@ export interface SchoolSettings {
   city: string;
   province: string;
   postalCode: string;
+  website: string;
   email: string;
   headmaster: string;
   headmasterNip: string;
