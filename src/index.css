@@ -1101,7 +1101,6 @@ svg { flex-shrink: 0; }
   .recap-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; margin-top: 25px; font-size: 9pt; text-align: center; break-inside: avoid; }
   .recap-signatures > div { display: flex; flex-direction: column; min-height: 110px; }
   .recap-signatures > div > p { line-height: 1.5; }
-  .recap-signatures > div:last-child > p { padding-top: 1.5em; }
   .recap-signatures strong { margin-top: auto; text-decoration: underline; }
   .recap-signatures strong + span { margin-top: 3px; }
 }
