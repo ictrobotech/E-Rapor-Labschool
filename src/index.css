@@ -1099,9 +1099,11 @@ svg { flex-shrink: 0; }
   .recap-print-meta strong { font-weight: 400; }
   .recap-card .table-footer { display: none; }
   .recap-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; margin-top: 25px; font-size: 9pt; text-align: center; break-inside: avoid; }
-  .recap-signatures > div { display: flex; flex-direction: column; min-height: 85px; }
+  .recap-signatures > div { display: flex; flex-direction: column; min-height: 110px; }
+  .recap-signatures > div > p { line-height: 1.5; }
+  .recap-signatures > div:last-child > p { padding-top: 1.5em; }
   .recap-signatures strong { margin-top: auto; text-decoration: underline; }
-  .recap-signatures span { margin-top: 3px; }
+  .recap-signatures strong + span { margin-top: 3px; }
 }
 .page-loader { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 55vh; color: #71807b; font-size: 11px; }
 .page-loader > span { width: 20px; height: 20px; border: 2px solid #d8e5df; border-top-color: #17745f; border-radius: 50%; animation: loader-spin .7s linear infinite; }
