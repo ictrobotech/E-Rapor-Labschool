@@ -57,7 +57,7 @@ export function ReportCover({ student, settings }: { student: Student; settings:
         <section className="cover-identity-group"><h2>Pekerjaan Orang Tua</h2><CoverRow label="Ayah" value={student.fatherJob} /><CoverRow label="Ibu" value={student.motherJob} /></section>
         <section className="cover-identity-group"><h2>Alamat Orang Tua</h2><CoverRow label="Jalan" value={student.address} /><CoverRow label="Kelurahan/Desa" value={settings.village} /><CoverRow label="Kecamatan" value={settings.district} /><CoverRow label="Kabupaten / Kota" value={settings.city} /><CoverRow label="Provinsi" value={settings.province} /></section>
         <section className="cover-identity-group"><h2>Wali Peserta Didik</h2><CoverRow label="Nama" value="—" /><CoverRow label="Pekerjaan" value="—" /><CoverRow label="Alamat" value="—" /></section>
-        <footer className="cover-headmaster"><p>Kepala Sekolah,</p><strong>{settings.headmaster}</strong><span>NIP. {settings.headmasterNip}</span></footer>
+        <div className="cover-completion"><div className="cover-photo" role="img" aria-label="Kotak pas foto 4 x 6" /><footer className="cover-headmaster"><p><span className="cover-report-date">{settings.reportPlaceDate}</span><br />Kepala Sekolah,</p><strong>{settings.headmaster}</strong><span>NIP. {settings.headmasterNip}</span></footer></div>
       </article>
     </div>
   );

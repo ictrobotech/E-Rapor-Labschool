@@ -579,7 +579,9 @@ svg { flex-shrink: 0; }
 .cover-section-title { margin-bottom: 30px; font-size: 18px; text-align: center; }
 .cover-identity-group { margin-top: 20px; }
 .cover-identity-group h2 { margin-bottom: 4px; font-size: 13px; }
-.cover-headmaster { display: flex; flex-direction: column; align-self: flex-end; width: 270px; min-height: 120px; margin-top: 42px; text-align: center; }
+.cover-completion { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; margin-top: 42px; }
+.cover-photo { flex: 0 0 40mm; width: 40mm; height: 60mm; border: 1.5px solid #222; }
+.cover-headmaster { display: flex; flex-direction: column; width: 270px; min-height: 120px; text-align: center; }
 .cover-headmaster strong { margin-top: auto; text-decoration: underline; }
 .report-paper { width: 100%; max-width: 820px; min-height: 1250px; margin: 0 auto; padding: 42px 45px; color: #1d2421; background: #fff; box-shadow: 0 5px 25px rgba(22,54,45,.09); font-family: "Book Antiqua", "Palatino Linotype", Palatino, Georgia, serif; font-size: 9px; line-height: 1.45; }
 .report-paper__title { margin-bottom: 25px; text-align: center; }
@@ -1067,7 +1069,7 @@ svg { flex-shrink: 0; }
   .cover-front__fields { margin-top: 25mm; }
   .cover-data--school { margin-top: 35mm; }
   .cover-ministry { padding-top: 20mm; }
-  .cover-data-row, .cover-student-field, .cover-headmaster { break-inside: avoid; }
+  .cover-data-row, .cover-student-field, .cover-completion { break-inside: avoid; }
   .report-paper { page: report; width: 100%; max-width: none; min-width: 0; min-height: 0; padding: 0; box-shadow: none; font-size: 10.5pt; line-height: 1.5; }
   .report-paper__title h1 { font-size: 15pt; }
   .report-paper__title h2 { font-size: 12pt; }
