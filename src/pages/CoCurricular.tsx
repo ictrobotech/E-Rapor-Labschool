@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CheckCircle2, ChevronRight, Copy, Download, Info, Shapes, Sparkles } from 'lucide-react';
 import { coActivities, useApp } from '../context/AppContext';
-import { Avatar, PageHeader } from '../components/UI';
+import { PageHeader } from '../components/UI';
 import { downloadCsv } from '../lib/download';
 import type { CoLevel } from '../types';
 
@@ -58,7 +58,7 @@ export function CoCurricular() {
       <section className="card table-card">
         <div className="assessment-tabs-row"><div><h2 className="section-title">Penilaian Murid</h2><p className="section-subtitle">Pilih capaian pada setiap kegiatan. Perubahan tersimpan otomatis.</p></div><span className="autosave-note"><i />Tersimpan Otomatis</span></div>
         <div className="table-scroll"><table className="data-table co-table"><thead><tr><th>No</th><th>Nama Murid</th>{coActivities.map((activity, index) => <th key={activity.id} title={activity.title}><span>Kegiatan {index + 1}</span><small>{activity.shortTitle}</small></th>)}</tr></thead><tbody>
-          {students.map((student, index) => <tr key={student.id} className={selectedStudent?.id === student.id ? 'row-selected' : ''}><td className="muted">{index + 1}</td><td><button className="assessment-student" onClick={() => setSelectedStudentId(student.id)}><Avatar name={student.name} size="small" /><div><strong>{student.name}</strong><span>{student.nisn}</span></div><ChevronRight size={14} /></button></td>{coActivities.map((activity) => {
+          {students.map((student, index) => <tr key={student.id} className={selectedStudent?.id === student.id ? 'row-selected' : ''}><td className="muted">{index + 1}</td><td><button className="assessment-student" onClick={() => setSelectedStudentId(student.id)}><span className="avatar avatar--small avatar-spacer" aria-hidden="true" /><div><strong>{student.name}</strong><span>{student.nisn}</span></div><ChevronRight size={14} /></button></td>{coActivities.map((activity) => {
             const value = coGrades[student.id]?.[activity.id] ?? '';
             return <td key={activity.id}><select className={`level-select ${value ? `level-select--${levels.indexOf(value) + 1}` : ''}`} value={value} onChange={(event) => updateLevel(student.id, activity.id, event.target.value ? event.target.value as CoLevel : null)} aria-label={`${student.name} — ${activity.title}`}><option value="">Belum Dinilai</option>{levels.map((level) => <option key={level}>{level}</option>)}</select></td>;
           })}</tr>)}
@@ -68,7 +68,7 @@ export function CoCurricular() {
 
       {selectedStudent && <section className="card co-narrative-section">
         <header className="card__header"><div><h2><Sparkles size={19} /> Pratinjau Narasi Rapor</h2><p>Narasi dipilih otomatis berdasarkan capaian setiap kegiatan.</p></div><select value={selectedStudent.id} onChange={(event) => setSelectedStudentId(event.target.value)}>{students.map((student) => <option key={student.id} value={student.id}>{student.name}</option>)}</select></header>
-        <div className="selected-student-banner"><Avatar name={selectedStudent.name} /><div><strong>{selectedStudent.name}</strong><span>NIS {selectedStudent.nis} • NISN {selectedStudent.nisn}</span></div><span>{coActivities.filter((activity) => coGrades[selectedStudent.id]?.[activity.id]).length}/{coActivities.length} Kegiatan Dinilai</span></div>
+        <div className="selected-student-banner"><span className="avatar avatar-spacer" aria-hidden="true" /><div><strong>{selectedStudent.name}</strong><span>NIS {selectedStudent.nis} • NISN {selectedStudent.nisn}</span></div><span>{coActivities.filter((activity) => coGrades[selectedStudent.id]?.[activity.id]).length}/{coActivities.length} Kegiatan Dinilai</span></div>
         <div className="co-narrative-list">{coActivities.map((activity, index) => {
           const level = coGrades[selectedStudent.id]?.[activity.id];
           return <article key={activity.id}><div className="co-narrative-list__top"><span>Kegiatan {index + 1}</span>{level && <span className={`level-pill level-pill--${levels.indexOf(level) + 1}`}>{level}</span>}</div><h3>{activity.title}</h3><p>{level ? activity.descriptions[level] : 'Pilih capaian untuk menampilkan narasi.'}</p>{level && <button className="text-button" onClick={() => copyNarrative(activity.descriptions[level])}><Copy size={15} /> Salin Narasi</button>}</article>;
