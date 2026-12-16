@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell,
-  BookOpenCheck,
   ChevronDown,
   ClipboardPenLine,
   Cloud,
@@ -102,10 +101,6 @@ export function AppLayout() {
         <div className="sidebar__top">
           <Logo />
           <button className="sidebar__close" onClick={() => setSidebarOpen(false)} aria-label="Tutup menu"><X size={20} /></button>
-        </div>
-        <div className="sidebar__school">
-          <span><BookOpenCheck size={18} /></span>
-          <div><strong>SMP Labschool</strong><small>UNTAD Palu</small></div>
         </div>
         <nav className="sidebar__nav" aria-label="Navigasi utama">
           {navigation.map((section) => (

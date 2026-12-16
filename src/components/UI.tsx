@@ -6,12 +6,8 @@ import { useApp } from '../context/AppContext';
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`brand ${compact ? 'brand--compact' : ''}`}>
-      <svg className="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
-        <rect width="48" height="48" rx="14" fill="currentColor" />
-        <path d="M11 13.5c6-1.5 10.5 0 13 3 2.5-3 7-4.5 13-3v23c-6-1.5-10.5 0-13 3-2.5-3-7-4.5-13-3v-23Z" fill="none" stroke="white" strokeWidth="2.4" strokeLinejoin="round" />
-        <path d="M24 16.5v23M34 8v6m-3-3h6" stroke="#f2c14e" strokeWidth="2.2" strokeLinecap="round" />
-      </svg>
-      {!compact && <div><strong>PRI<span>SMA</span></strong><small>Labschool</small></div>}
+      <img className="brand__mark" src="/prisma-mark.png" alt="" />
+      {!compact && <div><strong>PRI<span>SMA</span></strong><small>SMP Labschool UNTAD Palu</small></div>}
     </div>
   );
 }
