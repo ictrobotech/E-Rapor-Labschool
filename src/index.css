@@ -385,11 +385,11 @@ svg { flex-shrink: 0; }
 .assessment-context strong { color: #4e6259; }
 .assessment-table { min-width: 1050px; }
 .assessment-table th { text-align: center; }
-.assessment-table th:nth-child(2), .assessment-table td:nth-child(2) { text-align: left; }
+.assessment-table th:nth-child(-n+2), .assessment-table td:nth-child(-n+2) { text-align: center; }
 .assessment-table th > span, .assessment-table th > small { display: block; }
 .assessment-table th > small { max-width: 80px; margin-top: 4px; overflow: hidden; color: #9aa5a1; font-size: 6px; font-weight: 500; text-overflow: ellipsis; text-transform: none; white-space: nowrap; }
 .assessment-table td { padding: 9px 10px; text-align: center; }
-.assessment-student { display: flex; align-items: center; gap: 8px; min-width: 175px; padding: 0; border: 0; background: transparent; text-align: left; }
+.assessment-student { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-width: 175px; padding: 0; border: 0; background: transparent; text-align: left; }
 .assessment-student > div { flex: 1; }
 .assessment-student strong, .assessment-student span { display: block; }
 .assessment-student strong { color: #35483f; font-size: 9px; font-weight: 600; }

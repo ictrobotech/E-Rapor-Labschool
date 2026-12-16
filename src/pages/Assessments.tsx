@@ -12,7 +12,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { Avatar, PageHeader } from '../components/UI';
+import { PageHeader } from '../components/UI';
 import { average, formatScore, getFinalGrade, getFormativeAverage, getSubjectNarrative, getSummativeAverage } from '../lib/calculations';
 import { getSummativeFields } from '../lib/assessments';
 import { downloadCsv } from '../lib/download';
@@ -140,7 +140,7 @@ export function Assessments() {
               const currentAverage = mode === 'formatif' ? getFormativeAverage(score) : getSummativeAverage(score);
               return <tr key={student.id} className={selectedStudent?.id === student.id ? 'row-selected' : ''}>
                 <td className="muted">{index + 1}</td>
-                <td><button className="assessment-student" onClick={() => setSelectedStudentId(student.id)}><Avatar name={student.name} size="small" /><div><strong>{student.name}</strong><span>{student.nisn}</span></div><ChevronRight size={14} /></button></td>
+                <td><button className="assessment-student" onClick={() => setSelectedStudentId(student.id)}><div><strong>{student.name}</strong><span>{student.nisn}</span></div><ChevronRight size={14} /></button></td>
                 {activeFields.map((key) => <td key={key}><ScoreInput value={mode === 'formatif' ? score?.formative[key] ?? null : score?.summative[key] ?? null} onChange={(value) => updateScore(student.id, key, value)} label={`${student.name} — ${key}`} /></td>)}
                 <td><span className="average-badge">{formatScore(currentAverage)}</span></td>
                 <td><strong className="final-score">{formatScore(getFinalGrade(score))}</strong></td>
