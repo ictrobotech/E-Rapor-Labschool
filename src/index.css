@@ -466,7 +466,7 @@ svg { flex-shrink: 0; }
 .co-progress-ring { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 50%; color: #f2c14e; background: conic-gradient(#f2c14e var(--progress), rgba(255,255,255,.12) 0); }
 .co-level-stat { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: 13px; background: #fff; }
 .co-level-stat > span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font-size: 9px; font-weight: 700; }
-.co-level-stat strong { display: block; color: #31463d; font-size: 19px; }
+.co-level-stat strong { display: block; color: #31463d; font-size: 19px; text-align: center; }
 .co-level-stat p { margin-top: 3px; color: #7e8d87; font-size: 8px; line-height: 1.4; }
 .co-level-stat--1 > span { color: #a76b26; background: #fff2df; }
 .co-level-stat--2 > span { color: #346ca3; background: #eaf3fb; }
