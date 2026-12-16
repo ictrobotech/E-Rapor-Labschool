@@ -111,7 +111,7 @@ export function Objectives() {
         <section className="card objectives-content">
           <header className="objective-subject-header"><span style={{ backgroundColor: `${subject.color}18`, color: subject.color }}><BookOpenCheck size={25} /></span><div><h2>{subject.name}</h2><p>{subject.teacher}</p></div><div><strong>{subject.objectives.length}</strong><span>TP</span></div><div><strong>{subject.scopes.length}</strong><span>Materi</span></div></header>
           <div className="segmented-tabs objective-tabs"><button className={tab === 'objective' ? 'active' : ''} onClick={() => setTab('objective')}><ListChecks size={17} /> Tujuan Pembelajaran<span>{subject.objectives.length}</span></button><button className={tab === 'scope' ? 'active' : ''} onClick={() => setTab('scope')}><Layers3 size={17} /> Lingkup Materi<span>{subject.scopes.length}</span></button></div>
-          <div className="objective-info"><ClipboardPenLine size={18} /><p>{tab === 'objective' ? 'TP menjadi kolom asesmen formatif dan dasar deskripsi capaian tertinggi serta terendah pada rapor.' : `Setiap lingkup materi membentuk asesmen sumatif tes dan non tes. Saat ini terdapat ${getSummativeFields(subject).length} kolom sumatif termasuk SAS.`}</p></div>
+          <div className="objective-info"><ClipboardPenLine size={18} /><p>{tab === 'objective' ? 'TP menjadi kolom asesmen formatif dan dasar deskripsi capaian tertinggi serta terendah pada rapor.' : `Setiap lingkup materi membentuk asesmen sumatif tes dan non tes. Saat ini terdapat ${getSummativeFields(subject).length} kolom sumatif termasuk STS dan SAS.`}</p></div>
 
           <div className="objective-list">
             {tab === 'objective' ? subject.objectives.map((objective, index) => (

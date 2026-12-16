@@ -15,6 +15,8 @@ export function getSummativeFields(subject: Subject): SummativeField[] {
 
   return [
     ...scopeFields,
+    { key: 'sts-tes', label: 'STS', group: 'Sumatif Tengah Semester', kind: 'Tes' },
+    { key: 'sts-nontes', label: 'STS', group: 'Sumatif Tengah Semester', kind: 'Non Tes' },
     { key: 'sas-tes', label: 'SAS', group: 'Sumatif Akhir Semester', kind: 'Tes' },
     { key: 'sas-nontes', label: 'SAS', group: 'Sumatif Akhir Semester', kind: 'Non Tes' },
   ];

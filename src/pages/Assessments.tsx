@@ -125,7 +125,7 @@ export function Assessments() {
           <span className="autosave-note"><i className={dirty ? 'unsaved' : ''} />{dirty ? 'Ada perubahan belum disimpan' : 'Seluruh perubahan telah disimpan'}</span>
         </div>
         <div className="assessment-context">
-          <p>{mode === 'formatif' ? 'Nilai per tujuan pembelajaran. Arahkan kursor ke judul TP untuk melihat deskripsi.' : 'Setiap lingkup materi memiliki asesmen tes dan non tes, termasuk Sumatif Akhir Semester (SAS).'}</p>
+          <p>{mode === 'formatif' ? 'Nilai per tujuan pembelajaran. Arahkan kursor ke judul TP untuk melihat deskripsi.' : 'Setiap lingkup materi memiliki asesmen tes dan non tes, termasuk Sumatif Tengah Semester (STS) dan Sumatif Akhir Semester (SAS).'}</p>
           <span>Skala Nilai <strong>0–100</strong></span>
         </div>
         <div className="table-scroll">
@@ -133,7 +133,7 @@ export function Assessments() {
             {mode === 'formatif' ? (
               <thead><tr><th>No</th><th>Nama Murid</th>{subject.objectives.map((objective, index) => <th key={objective.id} title={objective.description}><span>TP {index + 1}</span><small>{objective.description}</small></th>)}<th>Rata-rata</th><th>Nilai akhir</th></tr></thead>
             ) : (
-              <thead><tr><th rowSpan={2}>No</th><th rowSpan={2}>Nama Murid</th>{subject.scopes.map((scope, index) => <th colSpan={2} key={scope} title={scope}>LM {index + 1}</th>)}<th colSpan={2}>SAS</th><th rowSpan={2}>Rata-rata</th><th rowSpan={2}>Nilai akhir</th></tr><tr>{summativeFields.map((field) => <th key={field.key} title={field.group}>{field.kind}</th>)}</tr></thead>
+              <thead><tr><th rowSpan={2}>No</th><th rowSpan={2}>Nama Murid</th>{subject.scopes.map((scope, index) => <th colSpan={2} key={scope} title={scope}>LM {index + 1}</th>)}<th colSpan={2} title="Sumatif Tengah Semester">STS</th><th colSpan={2} title="Sumatif Akhir Semester">SAS</th><th rowSpan={2}>Rata-rata</th><th rowSpan={2}>Nilai akhir</th></tr><tr>{summativeFields.map((field) => <th key={field.key} title={field.group}>{field.kind}</th>)}</tr></thead>
             )}
             <tbody>{students.map((student, index) => {
               const score = draft[student.id];
