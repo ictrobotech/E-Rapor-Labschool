@@ -148,7 +148,7 @@ export function Students() {
         {filteredStudents.length ? (
           <div className="table-scroll">
             <table className="data-table students-table">
-              <thead><tr><th>No</th><th>Peserta Didik</th><th>NIS / NISN</th><th>L/P</th><th>Tempat, Tanggal Lahir</th><th>Orang Tua / Wali</th><th>Kehadiran (S/I/A)</th><th className="align-right">Aksi</th></tr></thead>
+              <thead><tr><th>No</th><th>Peserta Didik</th><th>NIS / NISN</th><th>L/P</th><th>Tempat, Tanggal Lahir</th><th>Orang Tua / Wali</th><th>Kehadiran (S/I/A)</th><th>Aksi</th></tr></thead>
               <tbody>{filteredStudents.map((student, index) => (
                 <tr key={student.id}>
                   <td className="muted">{index + 1}</td>
