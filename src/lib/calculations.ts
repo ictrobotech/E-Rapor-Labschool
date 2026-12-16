@@ -35,10 +35,12 @@ export function getSubjectNarrative(subject: Subject, score?: SubjectScore) {
 
   const highest = assessed.reduce((best, item) => (item.value > best.value ? item : best));
   const lowest = assessed.reduce((lowestItem, item) => (item.value < lowestItem.value ? item : lowestItem));
+  const highestDescription = highest.objective.description.replace(/\.+$/, '');
+  const lowestDescription = lowest.objective.description.replace(/\.+$/, '');
 
   return {
-    strength: `Menunjukkan penguasaan dalam ${highest.objective.description.charAt(0).toLowerCase()}${highest.objective.description.slice(1)}`,
-    improvement: `Perlu bimbingan dalam ${lowest.objective.description.charAt(0).toLowerCase()}${lowest.objective.description.slice(1)}`,
+    strength: `Menunjukkan penguasaan dalam ${highestDescription.charAt(0).toLowerCase()}${highestDescription.slice(1)}`,
+    improvement: `Perlu bimbingan dalam ${lowestDescription.charAt(0).toLowerCase()}${lowestDescription.slice(1)}`,
   };
 }
 
