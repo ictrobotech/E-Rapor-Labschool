@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CheckCircle2, ChevronRight, Download, Search, Sparkles, Trophy } from 'lucide-react';
 import { extraActivities, useApp } from '../context/AppContext';
-import { Avatar, PageHeader } from '../components/UI';
+import { PageHeader } from '../components/UI';
 import { downloadCsv } from '../lib/download';
 import { extraLevels, makeExtraDescription } from '../lib/narratives';
 import type { ExtraLevel } from '../types';
@@ -41,12 +41,12 @@ export function Extracurricular() {
           <div className="table-search"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari murid..." /></div>
           <div className="extra-student-list">{filteredStudents.map((student) => {
             const count = extraActivities.filter((activity) => extraGrades[student.id]?.[activity.id]).length;
-            return <button key={student.id} className={selectedStudent?.id === student.id ? 'active' : ''} onClick={() => setSelectedStudentId(student.id)}><Avatar name={student.name} size="small" /><div><strong>{student.name}</strong><span>{count} Kegiatan Dinilai</span></div>{count > 0 ? <CheckCircle2 size={16} /> : <ChevronRight size={16} />}</button>;
+            return <button key={student.id} className={selectedStudent?.id === student.id ? 'active' : ''} onClick={() => setSelectedStudentId(student.id)}><div><strong>{student.name}</strong><span>{count} Kegiatan Dinilai</span></div>{count > 0 ? <CheckCircle2 size={16} /> : <ChevronRight size={16} />}</button>;
           })}</div>
         </aside>
 
         {selectedStudent && <section className="card extra-content">
-          <header className="extra-content__header"><div className="selected-student-banner"><Avatar name={selectedStudent.name} /><div><strong>{selectedStudent.name}</strong><span>NIS {selectedStudent.nis} • NISN {selectedStudent.nisn}</span></div></div><span className="status-pill status-pill--active">{extraActivities.filter((activity) => extraGrades[selectedStudent.id]?.[activity.id]).length} Kegiatan</span></header>
+          <header className="extra-content__header"><div className="selected-student-banner"><div><strong>{selectedStudent.name}</strong><span>NIS {selectedStudent.nis} • NISN {selectedStudent.nisn}</span></div></div><span className="status-pill status-pill--active">{extraActivities.filter((activity) => extraGrades[selectedStudent.id]?.[activity.id]).length} Kegiatan</span></header>
           <div className="extra-level-guide"><Sparkles size={17} /><span>Predikat:</span>{extraLevels.map((level) => <i key={level}>{level}</i>)}</div>
           <div className="extra-activity-grid">{extraActivities.map((activity, index) => {
             const level = extraGrades[selectedStudent.id]?.[activity.id] ?? '';
