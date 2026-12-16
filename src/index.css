@@ -39,9 +39,9 @@ svg { flex-shrink: 0; }
 .sidebar__top { display: flex; align-items: center; justify-content: space-between; padding: 0 9px 23px; }
 .brand { display: flex; align-items: center; gap: 11px; color: #1d7b65; }
 .brand__mark { width: 42px; height: 42px; object-fit: contain; }
-.brand strong { display: block; color: #fff; font-size: 22px; font-weight: 800; letter-spacing: -.8px; line-height: 1.1; }
+.brand strong { display: block; color: #fff; font-size: 29px; font-weight: 800; letter-spacing: 2px; line-height: 1.1; }
 .brand strong span { color: #f2c14e; }
-.brand small { display: block; margin-top: 5px; color: #9fb9b1; font-size: 9px; font-weight: 500; letter-spacing: .7px; text-transform: uppercase; }
+.brand small { display: block; margin-top: 5px; color: #9fb9b1; font-size: 8px; font-weight: 500; letter-spacing: .1px; text-transform: uppercase; }
 .brand--compact .brand__mark { width: 38px; height: 38px; }
 .sidebar__close { display: none; border: 0; color: #fff; background: transparent; }
 .sidebar__nav { flex: 1; }
@@ -706,7 +706,7 @@ svg { flex-shrink: 0; }
 .local-data-card h2 { margin-top: 11px; color: #354a40; font-size: 11px; }
 .local-data-card p { margin: 7px 0 13px; color: #81908a; font-size: 8px; line-height: 1.65; }
 
-.brand small { font-size: 9px; letter-spacing: .3px; white-space: nowrap; }
+.brand small { font-size: 8px; letter-spacing: .1px; white-space: nowrap; }
 .nav-section__label { font-size: 10px; }
 .nav-item { font-size: 14px; }
 .sidebar__profile strong { font-size: 12px; }
