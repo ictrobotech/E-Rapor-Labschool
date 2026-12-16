@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/AppLayout';
 
 const Dashboard = lazy(() => import('./pages/Dashboard').then((module) => ({ default: module.Dashboard })));
+const Identity = lazy(() => import('./pages/Identity').then((module) => ({ default: module.Identity })));
 const Students = lazy(() => import('./pages/Students').then((module) => ({ default: module.Students })));
 const Assessments = lazy(() => import('./pages/Assessments').then((module) => ({ default: module.Assessments })));
 const Objectives = lazy(() => import('./pages/Objectives').then((module) => ({ default: module.Objectives })));
@@ -18,6 +19,7 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/identitas" element={<Identity />} />
           <Route path="/siswa" element={<Students />} />
           <Route path="/nilai" element={<Assessments />} />
           <Route path="/tujuan-pembelajaran" element={<Objectives />} />

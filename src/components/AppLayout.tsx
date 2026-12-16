@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   ListChecks,
   Menu,
+  School,
   Search,
   Settings,
   Shapes,
@@ -24,6 +25,7 @@ const navigation = [
   {
     label: 'Ruang kerja', items: [
       { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+      { to: '/identitas', label: 'Identitas', icon: School },
       { to: '/siswa', label: 'Data Murid', icon: UsersRound },
     ],
   },
@@ -44,6 +46,7 @@ const navigation = [
 
 const pageTitles: Record<string, string> = {
   '/dashboard': 'Dashboard',
+  '/identitas': 'Identitas',
   '/siswa': 'Data Murid',
   '/nilai': 'Input Nilai',
   '/tujuan-pembelajaran': 'Tujuan & Materi',

@@ -683,6 +683,7 @@ svg { flex-shrink: 0; }
 .settings-section h2 { color: #30443b; font-size: 13px; }
 .settings-section p { margin-top: 4px; color: #87958f; font-size: 8px; }
 .settings-sidebar { display: flex; flex-direction: column; gap: 13px; }
+.settings-sidebar--standalone { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
 .settings-brand { padding: 20px; }
 .settings-brand .brand strong { color: #234239; }
 .settings-brand .brand small { color: #8b9994; }
