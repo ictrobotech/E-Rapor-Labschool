@@ -142,6 +142,12 @@ export const demoSubjects: Subject[] = [
     'Menerapkan teknik produksi dengan aman.',
     'Mengevaluasi dan mempresentasikan hasil karya.',
   ], ['Sumber daya lokal', 'Perancangan produk', 'Produksi dan presentasi']),
+  makeSubject('seni-budaya', 'Seni Budaya', 'SB', '#c026d3', 'Guru Seni Budaya', [
+    'Mengidentifikasi unsur seni dalam karya budaya daerah.',
+    'Menerapkan teknik berkarya seni dengan alat dan bahan yang sesuai.',
+    'Menampilkan apresiasi terhadap karya seni budaya.',
+    'Mempresentasikan hasil karya dengan percaya diri.',
+  ], ['Seni rupa', 'Seni musik', 'Apresiasi seni budaya']),
   makeSubject('informatika', 'Informatika', 'Informatika', '#4f46e5', 'Rizky Maulana, S.Kom.', [
     'Menganalisis persoalan dengan berpikir komputasional.',
     'Menggunakan aplikasi perkantoran untuk mengolah data.',
@@ -156,7 +162,7 @@ export const demoSubjects: Subject[] = [
   ], ['Berpikir komputasional', 'Koding visual', 'Kecerdasan artifisial']),
 ];
 
-const revisedSubjectIds = new Set(['pai', 'pak', 'pah', 'pjok', 'kka']);
+const revisedSubjectIds = new Set(['pai', 'pak', 'pah', 'pjok', 'kka', 'seni-budaya']);
 
 function getDemoSubject(id: string): Subject {
   const subject = demoSubjects.find((item) => item.id === id);
@@ -188,6 +194,9 @@ export function migrateSubjects(savedSubjects: Subject[]): Subject[] {
     if (subject.id === 'mulok') {
       if (savedIds.has('kka')) return [];
       return [{ ...getDemoSubject('kka'), teacher: subject.teacher || getDemoSubject('kka').teacher }];
+    }
+    if (subject.id === 'prakarya' && !savedIds.has('seni-budaya')) {
+      return [subject, getDemoSubject('seni-budaya')];
     }
     if (revisedSubjectIds.has(subject.id)) {
       const revised = getDemoSubject(subject.id);
