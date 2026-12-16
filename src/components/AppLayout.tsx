@@ -67,7 +67,7 @@ export function AppLayout() {
   useEffect(() => {
     setSidebarOpen(false);
     setNotificationsOpen(false);
-    document.title = `${pageTitles[location.pathname] ?? 'RaporLabs'} — RaporLabs`;
+    document.title = `${pageTitles[location.pathname] ?? 'PRISMA'} — PRISMA`;
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
@@ -125,7 +125,7 @@ export function AppLayout() {
             <div><strong>{settings.homeroomTeacher.split(',')[0]}</strong><span>Wali Kelas {settings.className}</span></div>
             <ChevronDown size={16} />
           </div>
-          <small className="sidebar__version">RaporLabs v1.0 • Kurikulum Nasional</small>
+          <small className="sidebar__version">© 2026 PRISMA. All rights reserved</small>
         </div>
       </aside>
 
@@ -133,7 +133,7 @@ export function AppLayout() {
         <header className="topbar">
           <div className="topbar__left">
             <button className="icon-button topbar__menu" onClick={() => setSidebarOpen(true)} aria-label="Buka navigasi"><Menu size={22} /></button>
-            <div className="topbar__breadcrumb"><span>RaporLabs</span><i>/</i><strong>{pageTitles[location.pathname]}</strong></div>
+            <div className="topbar__breadcrumb"><span>PRISMA</span><i>/</i><strong>{pageTitles[location.pathname]}</strong></div>
           </div>
           <div className="topbar__right">
             <button className="search-trigger" onClick={() => setSearchOpen(true)}><Search size={17} /><span>Cari siswa...</span><kbd>Ctrl K</kbd></button>
