@@ -554,7 +554,7 @@ svg { flex-shrink: 0; }
 .report-student-select > span { color: #7c8b85; font-size: 8px; }
 .report-student-select select { min-width: 260px; height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; color: #3e5148; background: #fff; font-size: 9px; }
 .report-toolbar__meta { display: flex; }
-.report-toolbar__meta > span { min-width: 100px; padding: 0 16px; border-left: 1px solid var(--border); color: #8a9793; font-size: 8px; }
+.report-toolbar__meta > span { min-width: 100px; padding: 0 16px; border-left: 1px solid var(--border); color: #8a9793; font-size: 8px; text-align: center; }
 .report-toolbar__meta strong { display: block; margin-top: 4px; color: #40534b; font-size: 10px; }
 .report-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 16px; align-items: start; }
 .paper-wrap { min-width: 0; overflow-x: auto; }
@@ -664,7 +664,7 @@ svg { flex-shrink: 0; }
 .recap-header p { margin-top: 5px; color: #7e8d87; font-size: 9px; }
 .recap-table { min-width: 1400px; }
 .recap-table th, .recap-table td { text-align: center; }
-.recap-table th:nth-child(2), .recap-table td:nth-child(2) { min-width: 160px; text-align: left; }
+.recap-table thead th:nth-child(2), .recap-table tbody td:nth-child(2) { min-width: 160px; text-align: left; }
 .recap-table td:nth-child(2) button { padding: 0; border: 0; color: #365047; background: transparent; font-size: 9px; font-weight: 600; text-align: left; }
 .recap-table td:nth-child(2) button:hover { color: var(--primary); }
 .rank-badge { display: inline-grid; place-items: center; width: 25px; height: 25px; border-radius: 7px; color: #65766f; background: #eef2f0; font-size: 9px; font-weight: 700; }
@@ -1079,7 +1079,7 @@ svg { flex-shrink: 0; }
   .recap-card .table-scroll { overflow: visible; }
   .recap-table { min-width: 0; font-size: 7.5pt; }
   .recap-table th, .recap-table td { padding: 4px 3px; font-size: 7pt; }
-  .recap-table th:nth-child(2), .recap-table td:nth-child(2) { min-width: 90px; }
+  .recap-table thead th:nth-child(2), .recap-table tbody td:nth-child(2) { min-width: 90px; }
   .recap-header { padding: 0 0 12px; }
   .recap-header .status-pill, .recap-card .table-footer { display: none; }
   .recap-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; margin-top: 25px; font-size: 8pt; text-align: center; break-inside: avoid; }

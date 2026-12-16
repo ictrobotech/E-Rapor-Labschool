@@ -94,7 +94,7 @@ export function Reports() {
         </div>
       ) : (
         <section className="card table-card recap-card print-area">
-          <header className="recap-header"><div><span>REKAP NILAI AKHIR SISWA</span><h2>{settings.schoolName}</h2><p>Fase {settings.phase} • Kelas {settings.className} • Semester {settings.semester} • Tahun Pelajaran {settings.academicYear}</p></div><span className="status-pill status-pill--active"><Trophy size={14} /> Peringkat otomatis</span></header>
+          <header className="recap-header"><div><span>REKAP NILAI AKHIR SISWA</span><h2>{settings.schoolName}</h2><p>Fase {settings.phase} • Kelas {settings.className} • Semester {settings.semester} • Tahun Pelajaran {settings.academicYear}</p></div><span className="status-pill status-pill--active"><Trophy size={14} /> Peringkat Otomatis</span></header>
           <div className="table-scroll"><table className="data-table recap-table"><thead><tr><th>No</th><th>Nama Siswa</th>{subjects.map((subject) => <th key={subject.id} title={subject.name}>{subject.shortName}</th>)}<th>Jumlah</th><th>Capaian Kelas</th></tr></thead><tbody>{students.map((student, index) => {
             const row = rankMap.get(student.id);
             return <tr key={student.id}><td>{index + 1}</td><td><button onClick={() => setSearchParams({ siswa: student.id })}>{student.name}</button></td>{subjects.map((subject) => <td key={subject.id}>{formatScore(getFinalGrade(grades[student.id]?.[subject.id]))}</td>)}<td><strong>{formatScore(row?.total)}</strong></td><td><span className={`rank-badge ${(row?.rank ?? 99) <= 3 ? 'rank-badge--top' : ''}`}>{row?.rank ?? '—'}</span></td></tr>;
