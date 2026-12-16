@@ -512,7 +512,7 @@ svg { flex-shrink: 0; }
 .extra-summary h2 { margin-top: 3px; color: #30443b; font-size: 14px; }
 .extra-summary p { margin-top: 3px; color: #87958f; font-size: 8px; }
 .extra-summary__stats { display: flex; align-items: center; }
-.extra-summary__stats > span { min-width: 95px; padding: 0 18px; border-left: 1px solid var(--border); color: #87958f; font-size: 8px; }
+.extra-summary__stats > span { min-width: 95px; padding: 0 18px; border-left: 1px solid var(--border); color: #87958f; font-size: 8px; text-align: center; }
 .extra-summary__stats strong { display: block; margin-bottom: 3px; color: #33483e; font-size: 17px; text-align: center; }
 .extra-layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 15px; align-items: start; }
 .extra-students { padding: 14px; }
