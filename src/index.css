@@ -658,6 +658,7 @@ svg { flex-shrink: 0; }
 .report-summary li { display: flex; align-items: center; gap: 6px; margin-top: 6px; color: #6f8079; font-size: 8px; }
 .report-summary li svg { color: #2c9070; }
 .recap-card { overflow: hidden; }
+.recap-print-header { display: none; }
 .recap-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px; }
 .recap-header > div > span { color: #17745f; font-size: 8px; font-weight: 700; letter-spacing: .8px; }
 .recap-header h2 { margin-top: 5px; color: #2d4239; font-size: 16px; text-transform: uppercase; }
@@ -1077,12 +1078,27 @@ svg { flex-shrink: 0; }
   .report-section { break-inside: auto; }
   .recap-card { page: recap; border: 0; box-shadow: none; }
   .recap-card .table-scroll { overflow: visible; }
-  .recap-table { min-width: 0; font-size: 7.5pt; }
-  .recap-table th, .recap-table td { padding: 4px 3px; font-size: 7pt; }
+  .recap-table { min-width: 0; border: 1pt solid #40534b; font-family: Arial, Helvetica, sans-serif; font-size: 7.5pt; }
+  .recap-table th, .recap-table td { padding: 5px 4px; border: .65pt solid #7b8b84; font-size: 7pt; vertical-align: middle; }
+  .recap-table thead th { border-color: #52665e; color: #173f34; background: #e4f0ea; font-weight: 700; letter-spacing: .15px; }
+  .recap-table tbody tr:nth-child(even) td { background: #f6f9f7; }
+  .recap-table tbody tr:last-child td { border-bottom: .65pt solid #7b8b84; }
+  .recap-table tfoot td { border: .65pt solid #7b8b84; border-top: 1.2pt solid #40534b; background: #eaf3ef; }
+  .recap-table tr { break-inside: avoid; }
   .recap-table thead th:nth-child(2), .recap-table tbody td:nth-child(2) { min-width: 90px; }
-  .recap-header { padding: 0 0 12px; }
-  .recap-header .status-pill, .recap-card .table-footer { display: none; }
-  .recap-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; margin-top: 25px; font-size: 8pt; text-align: center; break-inside: avoid; }
+  .recap-table td:nth-child(2) button { color: #1d2421; font-size: 7.5pt; }
+  .recap-table .rank-badge { width: auto; min-width: 16px; height: 18px; border-radius: 3px; font-size: 7pt; }
+  .recap-header { display: none; }
+  .recap-print-header { display: block; margin: 0 0 14pt; color: #1d2421; font-family: Arial, Helvetica, sans-serif; }
+  .recap-print-header > h1 { font-size: 13pt; letter-spacing: .4pt; text-align: center; }
+  .recap-print-header > h2 { margin-top: 2pt; font-size: 12pt; text-align: center; text-transform: uppercase; }
+  .recap-print-meta { display: flex; justify-content: space-between; gap: 40pt; margin-top: 14pt; font-size: 9pt; }
+  .recap-print-meta > div { min-width: 180pt; }
+  .recap-print-meta > div:last-child { min-width: 230pt; }
+  .recap-print-meta p { display: grid; grid-template-columns: 90pt 8pt 1fr; margin-top: 3pt; }
+  .recap-print-meta strong { font-weight: 400; }
+  .recap-card .table-footer { display: none; }
+  .recap-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; margin-top: 25px; font-size: 9pt; text-align: center; break-inside: avoid; }
   .recap-signatures > div { display: flex; flex-direction: column; min-height: 85px; }
   .recap-signatures strong { margin-top: auto; text-decoration: underline; }
   .recap-signatures span { margin-top: 3px; }
