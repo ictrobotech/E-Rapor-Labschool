@@ -11,6 +11,8 @@ import {
   defaultSettings,
   demoSubjects,
   extraActivities,
+  migrateGrades,
+  migrateSubjects,
 } from '../data/demo';
 import type {
   CoGradeBook,
@@ -51,11 +53,13 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-function usePersistentState<T>(key: string, initialValue: T): [T, Dispatch<SetStateAction<T>>] {
+function usePersistentState<T>(key: string, initialValue: T, migrate?: (savedValue: T) => T): [T, Dispatch<SetStateAction<T>>] {
   const [value, setValue] = useState<T>(() => {
     try {
       const saved = localStorage.getItem(`rapor-labschool:v1:${key}`);
-      return saved ? JSON.parse(saved) as T : initialValue;
+      if (!saved) return initialValue;
+      const savedValue = JSON.parse(saved) as T;
+      return migrate ? migrate(savedValue) : savedValue;
     } catch {
       return initialValue;
     }
@@ -70,8 +74,8 @@ function usePersistentState<T>(key: string, initialValue: T): [T, Dispatch<SetSt
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [students, setStudents] = usePersistentState<Student[]>('students', createDemoStudents());
-  const [subjects, setSubjects] = usePersistentState<Subject[]>('subjects', demoSubjects);
-  const [grades, setGrades] = usePersistentState<GradeBook>('grades', createDemoGrades());
+  const [subjects, setSubjects] = usePersistentState<Subject[]>('subjects', demoSubjects, migrateSubjects);
+  const [grades, setGrades] = usePersistentState<GradeBook>('grades', createDemoGrades(), migrateGrades);
   const [settings, setSettings] = usePersistentState<SchoolSettings>('settings', defaultSettings);
   const [coGrades, setCoGrades] = usePersistentState<CoGradeBook>('co-grades', createDemoCoGrades());
   const [extraGrades, setExtraGrades] = usePersistentState<ExtraGradeBook>('extra-grades', createDemoExtraGrades());

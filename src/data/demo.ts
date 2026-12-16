@@ -76,12 +76,24 @@ function makeSubject(
 }
 
 export const demoSubjects: Subject[] = [
-  makeSubject('agama', 'Pendidikan Agama', 'Agama', '#8b5cf6', 'Ust. Hasan Basri, S.Ag.', [
+  makeSubject('pai', 'Pendidikan Agama Islam (PAI)', 'PAI', '#8b5cf6', 'Ust. Hasan Basri, S.Ag.', [
     'Memahami makna iman kepada Allah SWT.',
     'Meneladani akhlak terpuji dalam kehidupan sehari-hari.',
     'Menerapkan tata cara ibadah dengan benar.',
     'Menunjukkan sikap toleransi antarumat beragama.',
   ], ['Keimanan dan akhlak', 'Ibadah', 'Toleransi']),
+  makeSubject('pak', 'Pendidikan Agama Kristen (PAK)', 'PAK', '#7c3aed', 'Guru Pendidikan Agama Kristen', [
+    'Memahami ajaran kasih dalam kehidupan sehari-hari.',
+    'Meneladani sikap hidup yang jujur dan bertanggung jawab.',
+    'Menerapkan kebiasaan berdoa dan membaca Alkitab.',
+    'Menunjukkan sikap toleransi antarumat beragama.',
+  ], ['Iman dan kasih', 'Doa dan Alkitab', 'Toleransi']),
+  makeSubject('pah', 'Pendidikan Agama Hindu (PAH)', 'PAH', '#a855f7', 'Guru Pendidikan Agama Hindu', [
+    'Memahami ajaran Tri Hita Karana dalam kehidupan sehari-hari.',
+    'Meneladani sikap disiplin dan bertanggung jawab.',
+    'Menerapkan tata cara sembahyang dengan benar.',
+    'Menunjukkan sikap toleransi antarumat beragama.',
+  ], ['Tri Hita Karana', 'Sembahyang', 'Toleransi']),
   makeSubject('pancasila', 'Pendidikan Pancasila', 'Pancasila', '#ef4444', 'Dra. Maria Ulfa', [
     'Menganalisis makna sila-sila Pancasila.',
     'Menerapkan nilai gotong royong di lingkungan sekolah.',
@@ -118,7 +130,7 @@ export const demoSubjects: Subject[] = [
     'Merespons ungkapan asking for and giving opinion.',
     'Menulis recount text singkat dengan struktur yang tepat.',
   ], ['Descriptive text', 'Simple present', 'Recount text']),
-  makeSubject('pjok', 'PJOK', 'PJOK', '#dc2626', 'Fajar Ramadhan, S.Or.', [
+  makeSubject('pjok', 'Pendidikan Jasmani Olahraga dan Kesehatan (PJOK)', 'PJOK', '#dc2626', 'Fajar Ramadhan, S.Or.', [
     'Menerapkan teknik dasar permainan bola besar.',
     'Melakukan aktivitas kebugaran jasmani dengan benar.',
     'Menerapkan pola hidup bersih dan sehat.',
@@ -136,13 +148,77 @@ export const demoSubjects: Subject[] = [
     'Menjelaskan dampak positif dan negatif TIK.',
     'Menyusun program sederhana menggunakan blok visual.',
   ], ['Berpikir komputasional', 'Aplikasi perkantoran', 'Pemrograman visual']),
-  makeSubject('mulok', 'Muatan Lokal', 'Mulok', '#0f766e', 'Nurhaliza, S.Pd.', [
-    'Mengenal kearifan lokal Sulawesi Tengah.',
-    'Mengidentifikasi kosakata bahasa daerah dalam percakapan.',
-    'Menampilkan apresiasi terhadap budaya daerah.',
-    'Melestarikan permainan tradisional di lingkungan sekolah.',
-  ], ['Kearifan lokal', 'Bahasa daerah', 'Budaya dan permainan tradisional']),
+  makeSubject('kka', 'Koding dan Kecerdasan Artifisial (KKA)', 'KKA', '#0f766e', 'Nurhaliza, S.Pd.', [
+    'Menganalisis masalah sederhana menggunakan berpikir komputasional.',
+    'Menyusun algoritma dan program menggunakan blok visual.',
+    'Menjelaskan konsep dasar kecerdasan artifisial.',
+    'Menerapkan etika dan keamanan dalam menggunakan teknologi.',
+  ], ['Berpikir komputasional', 'Koding visual', 'Kecerdasan artifisial']),
 ];
+
+const revisedSubjectIds = new Set(['pai', 'pak', 'pah', 'pjok', 'kka']);
+
+function getDemoSubject(id: string): Subject {
+  const subject = demoSubjects.find((item) => item.id === id);
+  if (!subject) throw new Error(`Mata pelajaran ${id} tidak ditemukan.`);
+  return subject;
+}
+
+export function migrateSubjects(savedSubjects: Subject[]): Subject[] {
+  const savedIds = new Set(savedSubjects.map((subject) => subject.id));
+  return savedSubjects.flatMap((subject) => {
+    if (subject.id === 'agama') {
+      const replacements = ['pai', 'pak', 'pah']
+        .filter((id) => !savedIds.has(id))
+        .map((id) => getDemoSubject(id));
+      const paiIndex = replacements.findIndex((item) => item.id === 'pai');
+      if (paiIndex >= 0) {
+        const pai = replacements[paiIndex];
+        replacements[paiIndex] = {
+          ...pai,
+          teacher: subject.teacher || pai.teacher,
+          objectives: subject.objectives.length
+            ? subject.objectives.map((objective, index) => ({ ...objective, id: `pai-tp${index + 1}` }))
+            : pai.objectives,
+          scopes: subject.scopes.length ? subject.scopes : pai.scopes,
+        };
+      }
+      return replacements;
+    }
+    if (subject.id === 'mulok') {
+      if (savedIds.has('kka')) return [];
+      return [{ ...getDemoSubject('kka'), teacher: subject.teacher || getDemoSubject('kka').teacher }];
+    }
+    if (revisedSubjectIds.has(subject.id)) {
+      const revised = getDemoSubject(subject.id);
+      return [{ ...subject, name: revised.name, shortName: revised.shortName }];
+    }
+    return [subject];
+  });
+}
+
+function migrateSubjectScore(score: SubjectScore, previousId: string, nextId: string): SubjectScore {
+  return {
+    formative: Object.fromEntries(Object.entries(score.formative).map(([key, value]) => [
+      key.startsWith(`${previousId}-tp`) ? key.replace(`${previousId}-tp`, `${nextId}-tp`) : key,
+      value,
+    ])),
+    summative: { ...score.summative },
+  };
+}
+
+export function migrateGrades(savedGrades: GradeBook): GradeBook {
+  return Object.fromEntries(Object.entries(savedGrades).map(([studentId, subjectGrades]) => {
+    const migratedGrades = { ...subjectGrades };
+    for (const [previousId, nextId] of [['agama', 'pai'], ['mulok', 'kka']]) {
+      const legacyScore = subjectGrades[previousId];
+      if (!legacyScore) continue;
+      if (!migratedGrades[nextId]) migratedGrades[nextId] = migrateSubjectScore(legacyScore, previousId, nextId);
+      delete migratedGrades[previousId];
+    }
+    return [studentId, migratedGrades];
+  }));
+}
 
 export const defaultSettings: SchoolSettings = {
   schoolName: 'SMP Labschool UNTAD Palu',
